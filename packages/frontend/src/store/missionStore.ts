@@ -59,6 +59,7 @@ interface MissionState {
   removeSelectedWaypoints: () => void;
   updateSelectedWaypoints: (updates: Partial<Waypoint>) => void;
   reorderWaypoints: (fromIndex: number, toIndex: number) => void;
+  reverseWaypoints: () => void;
   setIsAddingWaypoint: (adding: boolean) => void;
   addAction: (waypointIndex: number, action: WaypointAction) => void;
   updateAction: (
@@ -307,6 +308,28 @@ export const useMissionStore = create<MissionState>((set, get) => ({
         waypoints: reindexed,
         selectedWaypointIndices: new Set([toIndex]),
         lastSelectedWaypointIndex: toIndex,
+        dirty: true,
+      };
+    }),
+
+  reverseWaypoints: () =>
+    set((state) => {
+      const len = state.waypoints.length;
+      if (len < 2) return state;
+      const reversed = [...state.waypoints]
+        .reverse()
+        .map((wp, i) => ({ ...wp, index: i }));
+      const remappedSelection = new Set<number>();
+      for (const idx of state.selectedWaypointIndices) {
+        remappedSelection.add(len - 1 - idx);
+      }
+      return {
+        waypoints: reversed,
+        selectedWaypointIndices: remappedSelection,
+        lastSelectedWaypointIndex:
+          state.lastSelectedWaypointIndex !== null
+            ? len - 1 - state.lastSelectedWaypointIndex
+            : null,
         dirty: true,
       };
     }),
