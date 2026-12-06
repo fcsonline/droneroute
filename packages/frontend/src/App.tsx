@@ -52,6 +52,9 @@ import { getObstacleWarnings, getAirspaceWarnings } from "@/lib/geo";
 type SidebarSection = "waypoints" | "pois" | "obstacles" | "config";
 
 export default function App() {
+  const appVersion =
+    typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "dev";
+
   const {
     missionName,
     setMissionName,
@@ -454,6 +457,14 @@ export default function App() {
             <div className="flex items-center gap-2">
               <img src="/droneroute.png" alt="DroneRoute" className="h-5 w-5" />
               <span className="font-bold text-sm">DroneRoute</span>
+              <button
+                type="button"
+                onClick={() => setShowAbout(true)}
+                className="text-[10px] font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                title={`Version v${appVersion} — open about`}
+              >
+                v{appVersion}
+              </button>
             </div>
             <div className="flex items-center gap-1">
               <Button
