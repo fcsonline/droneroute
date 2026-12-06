@@ -9,6 +9,7 @@ Plan a drone flight by placing waypoints on the map and configuring what the dro
 - Choose a heading mode: follow the flight path, set a fixed angle, smooth transition between angles, or aim toward a point of interest.
 - Choose a turn mode: smooth curve, stop at the waypoint then continue, or fly through without stopping.
 - Reorder waypoints by dragging them in the sidebar list.
+- Reverse the entire waypoint order to fly the same route backwards.
 - Select multiple waypoints at once (Ctrl+click, Shift+click, or Ctrl+A) and edit them all in bulk.
 - Rename waypoints by double-clicking their name.
 - Use a global speed for the whole flight, or set a different speed for each waypoint.

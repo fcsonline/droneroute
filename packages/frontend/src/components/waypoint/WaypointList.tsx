@@ -29,11 +29,14 @@ export function WaypointList() {
   const [expandedEditor, setExpandedEditor] = useState<number | null>(null);
   const [editingName, setEditingName] = useState<number | null>(null);
 
-  // When exactly one waypoint is selected (e.g. by clicking on the map), expand its editor
+  // When exactly one waypoint is selected (e.g. by clicking on the map), expand its editor.
+  // Otherwise clear it so reversing order or clearing selection never leaves it on the wrong waypoint.
   useEffect(() => {
     if (selectedWaypointIndices.size === 1) {
       const [index] = selectedWaypointIndices;
       setExpandedEditor(index);
+    } else {
+      setExpandedEditor(null);
     }
   }, [selectedWaypointIndices]);
 

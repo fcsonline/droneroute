@@ -21,6 +21,7 @@ import {
   CircleHelp,
   Triangle,
   Shield,
+  ArrowRightLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,6 +60,7 @@ export default function App() {
     setMissionId,
     config,
     waypoints,
+    reverseWaypoints,
     pois,
     obstacles,
     loadMission,
@@ -550,19 +552,34 @@ export default function App() {
         <div className="flex-1 overflow-y-auto">
           {/* Waypoints section — BLUE accent */}
           <div className="border-l-2 border-blue-500/70 bg-blue-500/[0.03]">
-            <button
-              className="flex items-center gap-2 w-full px-3 py-2 text-xs font-semibold uppercase tracking-wider bg-blue-500/10 hover:bg-blue-500/15 text-blue-400"
-              onClick={() => toggleSection("waypoints")}
-              title="Flight path coordinates — click on the map to add"
-            >
-              {expandedSections.waypoints ? (
-                <ChevronDown className="h-3 w-3" />
-              ) : (
-                <ChevronRight className="h-3 w-3" />
-              )}
-              <MapPin className="h-3 w-3" />
-              Waypoints ({waypoints.length})
-            </button>
+            <div className="flex items-center bg-blue-500/10 hover:bg-blue-500/15 text-blue-400">
+              <button
+                className="flex items-center gap-2 flex-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-left"
+                onClick={() => toggleSection("waypoints")}
+                title="Flight path coordinates — click on the map to add"
+              >
+                {expandedSections.waypoints ? (
+                  <ChevronDown className="h-3 w-3" />
+                ) : (
+                  <ChevronRight className="h-3 w-3" />
+                )}
+                <MapPin className="h-3 w-3" />
+                Waypoints ({waypoints.length})
+              </button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-6 w-6 ml-auto mr-1.5 shrink-0 text-muted-foreground hover:text-foreground [&_svg]:size-3"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  reverseWaypoints();
+                }}
+                disabled={waypoints.length < 2}
+                title="Reverse waypoint order"
+              >
+                <ArrowRightLeft className="h-3 w-3" />
+              </Button>
+            </div>
             {expandedSections.waypoints && (
               <div className="max-h-[40vh] overflow-y-auto section-expand">
                 <WaypointList />
