@@ -6,6 +6,7 @@ An interactive map where you plan flights and see everything at a glance.
 
 - Pan, zoom, and interact with a Mapbox GL JS satellite map.
 - Switch between **satellite** and **street** (dark) map styles using the bottom-left buttons.
+- Self-hosted instances can switch satellite imagery to free USGS tiles (US only) with the `SATELLITE_SOURCE=usgs` setting.
 - Toggle between **2D** and **3D** view modes.
 - Search for any location using the **geocoding search box** (top-left magnifying glass icon). Type a place name, address, or landmark and the map flies there.
 - See the flight path as a dashed line connecting all waypoints.

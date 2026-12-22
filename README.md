@@ -75,6 +75,8 @@ The self-hosted version is designed as a single-account, personal instance. Miss
 
 By default the map opens centered on Barcelona. Set `DEFAULT_MAP_VIEW` (in your `.env` or `docker-compose.yml`) to make the map open on your local area instead. The format is `lat,lng` or `lat,lng,zoom` — for example `DEFAULT_MAP_VIEW=51.5072,-0.1276,12`. See [.env.example](.env.example) for the accepted ranges.
 
+Set `SATELLITE_SOURCE=usgs` to use free USGS satellite imagery instead of Mapbox. It covers the US only and gets blurry past zoom 16. A Mapbox token is still required.
+
 ## Upload to Your DJI Controller
 
 After exporting a KMZ file, push it directly to a USB-connected DJI RC controller:

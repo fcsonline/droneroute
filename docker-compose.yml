@@ -33,6 +33,7 @@ services:
       # - ADMIN_EMAIL=admin@example.com
       # Default map view on load (optional). Format: "lat,lng" or "lat,lng,zoom".
       # - DEFAULT_MAP_VIEW=41.3874,2.1686,13
+      # - SATELLITE_SOURCE=usgs
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.droneroute.rule=Host(`droneroute.localhost`)"

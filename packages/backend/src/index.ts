@@ -79,6 +79,8 @@ app.get("/api/config", (_req, res) => {
     googleClientId: selfHosted ? undefined : process.env.GOOGLE_CLIENT_ID,
     mapboxToken: process.env.MAPBOX_TOKEN || "",
     defaultMapView: resolveDefaultMapView(),
+    satelliteSource:
+      process.env.SATELLITE_SOURCE === "usgs" ? "usgs" : "mapbox",
   });
 });
 
