@@ -1,0 +1,1 @@
+- Optional free USGS satellite imagery (US only) via `SATELLITE_SOURCE=usgs`.

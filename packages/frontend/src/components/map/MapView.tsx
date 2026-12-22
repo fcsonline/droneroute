@@ -27,6 +27,47 @@ import { CameraFrustum } from "./CameraFrustum";
 import { Triangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+// Free US-only aerial imagery (no key), with Mapbox names on top. Stops at z16.
+const USGS_SATELLITE_STYLE = {
+  version: 8 as const,
+  glyphs: "mapbox://fonts/mapbox/{fontstack}/{range}.pbf",
+  sources: {
+    usgs: {
+      type: "raster" as const,
+      tiles: [
+        "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+      ],
+      tileSize: 256,
+      maxzoom: 16,
+      attribution: "USGS The National Map",
+    },
+    "mapbox-streets": {
+      type: "vector" as const,
+      url: "mapbox://mapbox.mapbox-streets-v8",
+    },
+  },
+  layers: [
+    { id: "usgs", type: "raster" as const, source: "usgs" },
+    ...["road", "place_label"].map((layer) => ({
+      id: `usgs-${layer}`,
+      type: "symbol" as const,
+      source: "mapbox-streets",
+      "source-layer": layer,
+      layout: {
+        "text-field": ["get", "name"] as ["get", string],
+        "text-size": 12,
+        "symbol-placement":
+          layer === "road" ? ("line" as const) : ("point" as const),
+      },
+      paint: {
+        "text-color": "#fff",
+        "text-halo-color": "#000",
+        "text-halo-width": 1.5,
+      },
+    })),
+  ],
+};
+
 interface BuildingPopupData {
   lng: number;
   lat: number;
@@ -461,6 +502,7 @@ function PoiPointingLines({ is3D }: { is3D: boolean }) {
 
 export function MapView() {
   const mapboxToken = useConfigStore((s) => s.mapboxToken);
+  const satelliteSource = useConfigStore((s) => s.satelliteSource);
   const defaultMapView = useConfigStore((s) => s.defaultMapView);
   const waypoints = useMissionStore((s) => s.waypoints);
   const pois = useMissionStore((s) => s.pois);
@@ -579,7 +621,11 @@ export function MapView() {
           pitch: 0,
         }}
         style={{ width: "100%", height: "100%" }}
-        mapStyle={mapStyle}
+        mapStyle={
+          satelliteSource === "usgs" && mapStyle.includes("satellite")
+            ? USGS_SATELLITE_STYLE
+            : mapStyle
+        }
         cursor={cursor}
         onClick={handleClick}
         doubleClickZoom={false}
