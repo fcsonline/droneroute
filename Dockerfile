@@ -1,5 +1,5 @@
 # ── Build stage ────────────────────────────────────────────
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 ARG COMMIT_SHA=dev
 
@@ -31,7 +31,7 @@ RUN npm run build -w packages/frontend
 RUN npm run build -w packages/backend
 
 # ── Production stage ──────────────────────────────────────
-FROM node:22-alpine AS production
+FROM node:26-alpine AS production
 
 WORKDIR /app
 
