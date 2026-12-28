@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3.8
     container_name: droneroute-traefik
     command:
       - "--api.insecure=true"
