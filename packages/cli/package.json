@@ -34,12 +34,12 @@
     "build": "tsc"
   },
   "dependencies": {
-    "commander": "^15.0.0",
-    "@inquirer/prompts": "^8.5.2",
-    "chalk": "^5.0.0"
+    "commander": "^15.1.0",
+    "@inquirer/prompts": "^8.8.2",
+    "chalk": "^6.0.1"
   },
   "devDependencies": {
-    "typescript": "^6.0.3",
-    "@types/node": "^25.9.1"
+    "typescript": "^7.1.2",
+    "@types/node": "^25.9.13"
   }
 }
