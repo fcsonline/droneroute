@@ -29,7 +29,7 @@ droneroute/
 | Map        | Leaflet 1.9 + react-leaflet 5 + OpenStreetMap |
 | UI         | shadcn/ui + Tailwind CSS v4                   |
 | State      | Zustand 5                                     |
-| Backend    | Node.js 22, Express 5, TypeScript             |
+| Backend    | Node.js 26, Express 5, TypeScript             |
 | KMZ Gen    | archiver (ZIP) + XML string templates         |
 | KMZ Parse  | jszip + fast-xml-parser                       |
 | Database   | SQLite via better-sqlite3                     |
